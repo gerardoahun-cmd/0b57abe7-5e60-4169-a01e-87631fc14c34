@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahun Propiedades | Real Estate San Juan</title>
+    <!-- Google Fonts: Inter (Sans-Serif ultra moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome para íconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F9FA;
+            --gris-medio: #E5E7EB;
+            --gris-grafito: #4A4A4A; /* Extraído del texto de LOGO PNG 2 - copia.png */
+            --azul-marino: #0A192F;
+            --amarillo-acento: #F4E773; /* Tono exacto/dorado suave del isotipo en LOGO PNG 2 - copia.png */
+            --max-width: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--blanco);
+            color: var(--gris-grafito);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 0px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--azul-marino);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Simulación del círculo amarillo del logo */
+        .logo-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--amarillo-acento);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gris-grafito);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--azul-marino);
+            border-bottom: 2px solid var(--amarillo-acento);
+            padding-bottom: 4px;
+        }
+
+        /* --- PORTADA (HERO) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.4), rgba(10, 25, 47, 0.7)), 
+                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            border: 1px solid var(--azul-marino);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--blanco);
+            color: var(--blanco);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--azul-marino);
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        /* --- PROPIEDADES (VENTA Y ALQUILER) --- */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background-color: var(--gris-claro);
+            margin-bottom: 3rem;
+            border: 1px solid var(--gris-medio);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .property-card {
+            background: var(--blanco);
+            border: 1px solid var(--gris-medio);
+            transition: var(--transition);
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .property-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .property-info {
+            padding: 2rem;
+        }
+
+        .property-price {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--azul-marino);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-desc {
+            font-size: 0.95rem;
+            color: var(--gris-grafito);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .property-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--gris-claro);
+            padding-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-card {
+            color: var(--azul-marino);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .btn-card:hover {
+            color: var(--gris-grafito);
+        }
+
+        /* --- SERVICIOS (TASACIONES, AMINISTRACIONES, DESARROLLOS) --- */
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .services-img {
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--gris-medio);
+        }
+
+        .services-text h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--azul-marino);
+            margin-bottom: 1rem;
+        }
+
+        .services-text p {
+            font-weight: 300;
+            color: var(--gris-grafito);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            padding: 5rem 2rem 2rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 4rem;
+        }
+
+        .footer-info h4 {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-info p {
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--amarillo-acento);
+        }
+
+        .footer-map {
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            font-weight: 300;
+        }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Simplificación para móviles */
+            .hero-content h1 { font-size: 2.5rem; }
+            .services-layout, .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+            .services-img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-placeholder">
+                <span class="logo-circle"></span> AHUN PROPIEDADES
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#venta" class="active">Venta</a></li>
+                    <li><a href="#alquiler">Alquiler</a></li>
+                    <li><a href="#tasaciones">Tasaciones</a></li>
+                    <li><a href="#administraciones">Administraciones</a></li>
+                    <li><a href="#desarrollos">Desarrollos Propios</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PORTADA (HERO) -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Arquitectura, Confianza y Vanguardia Inmobiliaria</h1>
+            <p>Descubra propiedades exclusivas seleccionadas bajo los más altos estándares de calidad en San Juan.</p>
+            <a href="#venta" class="btn btn-primary">Ver Propiedades</a>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: VENTA -->
+    <section id="venta">
+        <h2 class="section-title">Propiedades en Venta</h2>
+        <!-- Contenedor del Mapa General de Ventas -->
+        <div class="map-container">
+            <!-- Reemplazar el src con el embed real de tu lista de Google Maps -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54406.02705598129!2d-68.5630656!3d-31.5373136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96814026360e2009%3A0x6bba847c1f88034a!2sSan%20Juan%2C%20Argentina!5e0!3m2!1ses-419!2s!4v1700000000000!5m2!1ses-419!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        
+        <div class="properties-grid">
+            <!-- Tarjeta de Propiedad Ejecutiva -->
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="property-info">
+                    <div class="property-price">USD 245.000</div>
+                    <p class="property-desc">Residencia minimalista en Santa Lucía. 3 dormitorios, piscina perimetral y detalles en hormigón visto.</p>
+                    <div class="property-meta">
+                        <span><i class="fa-solid fa-location-dot"></i> Santa Lucía, San Juan</span>
+                        <a href="https://wa.me/5492644443801" target="_blank" class="btn-card">Consultar <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta 2 -->
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="property-info">
+                    <div class="property-price">USD 115.000</div>
+                    <p class="property-desc">Departamento de categoría en zona residencial Capital. Terminaciones premium, terraza con amenities.</p>
+                    <div class="property-meta">
+                        <span><i class="fa-solid fa-location-dot"></i> Capital, San Juan</span>
+                        <a href="https://wa.me/5492644443801" target="_blank" class="btn-card">Consultar <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid var(--gris-medio); max-width: var(--max-width); margin: 0 auto;">
+
+    <!-- SECCIÓN: ALQUILER -->
+    <section id="alquiler">
+        <h2 class="section-title">Propiedades en Alquiler</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54406.02705598129!2d-68.5630656!3d-31.5373136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96814026360e2009%3A0x6bba847c1f88034a!2sSan%20Juan%2C%20Argentina!5e0!3m2!1ses-419!2s!4v1700000000000!5m2!1ses-419!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="properties-grid">
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="property-info">
+                    <div class="property-price">$450.000 /Mes</div>
+                    <p class="property-desc">Complejo corporativo / Oficina comercial premium en planta alta. Ubicación estratégica, máxima conectividad.</p>
+                    <div class="property-meta">
+                        <span><i class="fa-solid fa-location-dot"></i> Rivadavia, San Juan</span>
+                        <a href="https://wa.me/5492644443801" target="_blank" class="btn-card">Consultar <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: TASACIONES -->
+    <section id="tasaciones" style="background-color: var(--gris-claro); max-width: 100%;">
+        <div style="max-width: var(--max-width); margin: 0 auto;">
+            <div class="services-layout">
+                <div class="services-text">
+                    <h2 class="section-title" style="margin-bottom: 1.5rem;">Tasaciones Profesionales</h2>
+                    <h3>Valuaciones de Máxima Precisión</h3>
+                    <p>Determinamos el valor real de mercado de su propiedad utilizando metodologías de tasación rigurosas y análisis de datos en tiempo real. Garantizamos informes técnicos transparentes, confiables y óptimos para la toma de decisiones comerciales.</p>
+                    <a href="https://wa.me/5492644443801" target="_blank" class="btn btn-primary">Agendar Tasación</a>
+                </div>
+                <div class="services-img" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ADMINISTRACIONES -->
+    <section id="administraciones">
+        <div class="services-layout">
+            <div class="services-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');"></div>
+            <div class="services-text">
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">Administraciones</h2>
+                <h3>Gestión Integral Sin Complicaciones</h3>
+                <p>Nos encargamos del ciclo completo de sus contratos de locación. Desde la selección exhaustiva del perfil del inquilino hasta la supervisión de mantenimientos preventivos y control legal, protegiendo activamente su patrimonio y rentabilidad.</p>
+                <a href="https://wa.me/5492644443801" target="_blank" class="btn btn-primary">Consultar Servicio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: DESARROLLOS PROPIOS -->
+    <section id="desarrollos" style="background-color: var(--azul-marino); color: var(--blanco); max-width: 100%;">
+        <div style="max-width: var(--max-width); margin: 0 auto; padding: 2rem 0;">
+            <div class="services-layout">
+                <div class="services-text">
+                    <h2 class="section-title" style="color: var(--blanco); margin-bottom: 1.5rem;">Desarrollos Propios</h2>
+                    <h3 style="color: var(--amarillo-acento);">Proyectos con Identidad Sostenible</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Ideamos, diseñamos y construimos espacios vanguardistas en ubicaciones clave de San Juan. Ponemos especial énfasis en la selección de materiales nobles, cálculos estructurales minuciosos y una estética arquitectónica moderna que trasciende tendencias.</p>
+                </div>
+                <div class="services-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80'); border-color: rgba(255,255,255,0.1);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h4>AHUN PROPIEDADES</h4>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--amarillo-acento);"></i> Alto del Bono Shopping, 1er Piso, Oficina 67<br>San Juan, Argentina</p>
+                <p><i class="fa-solid fa-phone"></i> +54 9 2644 44-3801</p>
+                
+                <div class="social-links">
+                    <a href="https://instagram.com/ahunpropiedades" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com/ahunpropiedades" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-map">
+                <!-- Ubicación exacta simulada en el Alto del Bono Shopping -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.197943566144!2d-68.552250!3d-31.534820!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96814032d8478443%3A0xeefb5501ba47ee1d!2sAlto%20del%20Bono%20Shopping!5e0!3m2!1ses-419!2s!4v1700000000000!5m2!1ses-419!2s" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Ahun Propiedades. Todos los derechos reservados. | Corredor Inmobiliario Mat. CPCISJ 75
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/5492644443801" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
